@@ -6,12 +6,19 @@ from componentes import (
     tarjeta_funcionalidad,
 )
 
-from servicios.datos import (
-    cargar_gold,
-    reconstruir_historico,
-)
+# from servicios.datos import (
+#     cargar_gold,
+#     reconstruir_historico,
+# )
 
-from servicios.predicciones import predecir_global
+# from servicios.predicciones import predecir_global
+from servicios.cache_datos import obtener_datos
+
+from servicios.interaccion import (
+    ERRORES_DATOS,
+    mensaje_error,
+    contexto_temporal,
+)
 
 cabecera()
 
@@ -85,9 +92,10 @@ with st.container(border=True):
     st.subheader("ℹ️ Información del sistema")
 
     try:
-        gold = cargar_gold()
-        historico = reconstruir_historico(gold)
-        previsiones = predecir_global(historico)
+        # gold = cargar_gold()
+        # historico = reconstruir_historico(gold)
+        # previsiones = predecir_global(historico)
+        _, previsiones = obtener_datos()
 
         referencia = previsiones[
             "mes_referencia"
@@ -114,25 +122,35 @@ with st.container(border=True):
             mes_prediccion.strftime("%m/%Y"),
         )
 
+        # st.caption(
+        #     "Método seleccionado: media móvil "
+        #     "de tres meses. Horizonte predictivo: "
+        #     "un mes."
+        # )
+
+        # st.info(
+        #     "MVP basado en una muestra histórica. "
+        #     "Las previsiones corresponden al mes "
+        #     "posterior al último mes observado, "
+        #     "no al mes posterior a la fecha actual."
+        # )
+        contexto_temporal(
+            referencia,
+            mes_prediccion,
+        )
+
+    # except (OSError, ValueError) as error:
+    #     st.error(
+    #         "No se ha podido cargar la información "
+    #         "del sistema."
+    #     )
+    #     st.caption(str(error))
+    except ERRORES_DATOS as error:
+        st.error(mensaje_error(error))
         st.caption(
-            "Método seleccionado: media móvil "
-            "de tres meses. Horizonte predictivo: "
-            "un mes."
+            "Las funcionalidades predictivas "
+            "requieren un dataset válido."
         )
-
-        st.info(
-            "MVP basado en una muestra histórica. "
-            "Las previsiones corresponden al mes "
-            "posterior al último mes observado, "
-            "no al mes posterior a la fecha actual."
-        )
-
-    except (OSError, ValueError) as error:
-        st.error(
-            "No se ha podido cargar la información "
-            "del sistema."
-        )
-        st.caption(str(error))
 
 
 pie_pagina()

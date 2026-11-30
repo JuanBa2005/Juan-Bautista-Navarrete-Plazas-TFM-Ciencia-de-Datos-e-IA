@@ -28,7 +28,7 @@ def pie_pagina():
     """Información académica y versión."""
     st.divider()
     st.caption(
-        "TallerPredict · v1.0 MVP · "
+        "TallerPredict · v1.2 MVP · "
         "TFM Ciencia de Datos e Inteligencia Artificial · 2026"
     )
 

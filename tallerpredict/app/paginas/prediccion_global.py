@@ -1,5 +1,4 @@
 """Pantalla global de TallerPredict."""
-import logging
 import altair as alt
 import streamlit as st
 
@@ -9,8 +8,14 @@ from componentes import (
     pie_pagina,
     pantalla_error,
 )
-from servicios.datos import cargar_gold, reconstruir_historico
-from servicios.predicciones import predecir_global
+from servicios.cache_datos import obtener_datos
+from servicios.interaccion import (
+    ERRORES_DATOS,
+    mensaje_error,
+    contexto_temporal,
+    aviso_consumo,
+    ajustar_selector
+)
 from servicios.vista_global import (
     filtrar_previsiones,
     preparar_tabla,
@@ -19,10 +24,9 @@ from servicios.vista_global import (
 )
 
 try:
-    previsiones = predecir_global(reconstruir_historico(cargar_gold()))
-except (OSError, ValueError) as error:
-    logging.getLogger(__name__).warning('No se pudo preparar la previsión: %s', error)
-    pantalla_error('No se han podido cargar los datos o calcular las previsiones. Comprueba el dataset Gold.')
+    _, previsiones = obtener_datos()
+except ERRORES_DATOS as error:
+    pantalla_error(mensaje_error(error))
     st.stop()
 
 cabecera()
@@ -32,8 +36,7 @@ st.title("📊 Predicción global")
 
 referencia = previsiones['mes_referencia'].iloc[0]
 mes = previsiones['mes_prediccion'].iloc[0]
-st.info(f'Muestra histórica. Referencia: {referencia:%m/%Y}. Previsión: {mes:%m/%Y}. No corresponde al mes siguiente a la fecha actual.')
-st.caption('Método: media móvil de tres meses · Horizonte: un mes')
+contexto_temporal(referencia, mes)
 a, b, c, d = st.columns(4)
 a.metric('Repuestos analizados', len(previsiones))
 b.metric('Previsión positiva', int(previsiones['prediccion'].gt(0).sum()))
@@ -50,7 +53,9 @@ with st.container(border=True):
     st.subheader('Filtros de búsqueda')
     texto = st.text_input('Código o nombre', key='global_buscar')
     a, b, c = st.columns(3)
-    unidad = a.selectbox('Unidad de medida', ['Todas'] + sorted(previsiones['unit'].unique().tolist()), key='global_unidad')
+    unidades_filtro = ['Todas'] + sorted(previsiones['unit'].unique().tolist())
+    ajustar_selector('global_unidad', unidades_filtro)
+    unidad = a.selectbox('Unidad de medida', unidades_filtro, key='global_unidad')
     estado = b.selectbox('Consumo previsto', ['Todos', 'Positivo', 'Cero'], key='global_estado')
     orden = c.selectbox('Ordenar por', ['Código', 'Nombre', 'Mayor previsión', 'Menor previsión'], key='global_orden')
     st.button('Limpiar filtros', on_click=limpiar, key='global_limpiar')
@@ -70,6 +75,7 @@ else:
                        file_name=f'previsiones_{mes:%Y-%m}.csv', mime='text/csv', key='global_csv')
     st.subheader('Consultar un repuesto en detalle')
     etiquetas = dict(zip(filtradas['part_code'], filtradas['part_name']))
+    ajustar_selector('global_repuesto', list(etiquetas))
     codigo = st.selectbox('Seleccionar repuesto', list(etiquetas), format_func=lambda x: f'{x} — {etiquetas[x]}', key='global_repuesto')
     if st.button('Ver predicción individual', type='primary', key='global_ir_individual'):
         st.session_state['repuesto_seleccionado'] = codigo
@@ -77,6 +83,7 @@ else:
 
     st.subheader('Repuestos con mayor consumo previsto')
     unidades = sorted(filtradas['unit'].unique().tolist())
+    ajustar_selector('global_unidad_grafico', unidades)
     unidad_grafico = st.selectbox('Unidad del gráfico', unidades, key='global_unidad_grafico')
     top = ranking(filtradas, unidad_grafico)
     if top.empty:
@@ -90,6 +97,6 @@ else:
         ).properties(height=max(140, 32 * len(grafico))), use_container_width=True)
         st.caption(f'Hasta 10 repuestos con previsión positiva, en {unidad_grafico}, dentro de los resultados filtrados.')
 
-st.caption('Las previsiones son estimaciones de consumo, no recomendaciones de compra. Una previsión cero no garantiza ausencia de demanda.')
 
+aviso_consumo()
 pie_pagina()
