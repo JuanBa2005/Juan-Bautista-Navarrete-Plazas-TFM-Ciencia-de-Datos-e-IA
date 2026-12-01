@@ -1,0 +1,43 @@
+{
+  "fecha_utc": "2026-12-01T17:30:26.664280+00:00",
+  "python": "3.14.4",
+  "dependencias": {
+    "pandas": "3.1.1",
+    "streamlit": "1.67.0",
+    "altair": "6.3.0"
+  },
+  "gold_sha256_antes": "152b9d7f56077065785c4c98ea29ed361c98d6fd8947859f254eb2b51e507b58",
+  "gold_sha256_despues": "152b9d7f56077065785c4c98ea29ed361c98d6fd8947859f254eb2b51e507b58",
+  "regresion_aprobada": true,
+  "pruebas": [
+    {
+      "script": "comprobar_motor_predictivo.py",
+      "aprobado": true,
+      "codigo": 0,
+      "salida": "Gold: 2640 filas\nHistórico: 2880 filas\nRepuestos: 80\nReferencia: 2023-12\nPrevisión: 2024-01\nPrevisiones positivas: 41\nPrevisiones cero: 39\nREP-0001: 4.3333 ud\nTodas las comprobaciones superadas.\n",
+      "error": ""
+    },
+    {
+      "script": "comprobar_vista_global.py",
+      "aprobado": true,
+      "codigo": 0,
+      "salida": "80 repuestos; 41 previsiones positivas; 39 cero.\nFiltros, ordenación, tabla, ranking y CSV: comprobaciones superadas.\n",
+      "error": ""
+    },
+    {
+      "script": "comprobar_vista_individual.py",
+      "aprobado": true,
+      "codigo": 0,
+      "salida": "80 repuestos: coincidencia exacta entre previsión global e individual.\n36 meses observados por repuesto; previsión 2024-01.\nPeriodos 6, 12, 24 y completo; CSV de 37 filas: correctos.\nTodas las comprobaciones de la vista individual superadas.\n",
+      "error": ""
+    },
+    {
+      "script": "comprobar_consolidacion_ux.py",
+      "aprobado": true,
+      "codigo": 0,
+      "salida": "80 previsiones idénticas; 2880 registros históricos.\nSelecciones, datos inválidos y cambio de contenido: correctos.\n",
+      "error": ""
+    }
+  ],
+  "alcance": "Solo regresión de servicios; no certifica interfaz ni usabilidad."
+}
