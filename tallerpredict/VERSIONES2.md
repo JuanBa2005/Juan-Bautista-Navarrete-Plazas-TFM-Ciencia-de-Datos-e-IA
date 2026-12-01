@@ -5,7 +5,7 @@
 - **Etapa 02:** preparación local de CSV a Silver/Gold mediante `scripts/etapa_2/preparar_datos.py`.
 - **Etapa 03:** análisis exploratorio, baselines, Ridge, Random Forest, validación temporal y test final **ya ejecutado**; código en `scripts/etapa_3/`.
 - **PostgreSQL:** el repositorio incluye SQL y la Entrega 02 describe la carga de los siete CSV. El ML no requiere conexión a la base de datos.
-- **Python declarado:** `3.12.10` en `.python-version`; es una especificación del proyecto, no una confirmación de la versión usada en cada experimento previo.
+- **Python declarado:** `3.14.4` en `.python-version`; es una especificación del proyecto, no una confirmación de la versión usada en cada experimento previo.
 
 ## Dependencias declaradas
 

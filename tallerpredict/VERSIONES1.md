@@ -4,13 +4,13 @@
 
 - **PostgreSQL:** version recomendada **18.7** (rama 17). Instalar servidor y cliente `psql` de una version compatible. Comprueba `psql --version` y `SELECT version();`.
 - **Python:** NO se necesita para `sql/esquema_taller_postgresql.sql` ni `sql/datos_taller.sql`; `\copy` lo ejecuta `psql`.
-- **Python futuro:** usar **3.12.10**, indicada en `.python-version` (este archivo no instala Python automaticamente).
+- **Python futuro:** usar **3.14.4**, indicada en `.python-version` (este archivo no instala Python automaticamente).
 - **requirements.txt:** dependencia de conexion desde aplicaciones Python.
 - **requirements-ml.txt:** bibliotecas opcionales para cuando se implemente aprendizaje automatico.
 
 ## Instalacion opcional de Python
 
-Desde la raiz del proyecto, con Python 3.12.10 instalado:
+Desde la raiz del proyecto, con Python 3.14.4 instalado:
 
 ```bash
 python -m venv .venv
