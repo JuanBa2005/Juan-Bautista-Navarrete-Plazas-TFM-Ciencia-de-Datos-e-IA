@@ -2,9 +2,9 @@
 
 ## Contexto y registro
 - Fecha: 2026-12-01T17:30:26.664280+00:00
-- Commit probado: REALIZADO
-- Entorno (SO, Python, navegador y resolución): REALIZADO
-- Evaluador (rol o identificador anónimo): REALIZADO
+- Commit probado: 5c1396eef70509d1eb423023894be89187e8d605
+- Entorno (SO, Python, navegador): Windows 11 Home, 3.14.4, Chrome
+- Evaluador (rol o identificador anónimo): desarrollador del proyecto
 - Informe de regresión: `resultado_regresion.json`
 
 Muestra histórica: 80 repuestos, 36 meses por repuesto (enero 2021–diciembre 2023), previsión enero 2024 mediante media móvil de tres meses. No es una previsión actual ni una orden de compra.
@@ -70,6 +70,8 @@ Repetir la tabla por participante anónimo y comprobar sus resultados.
 | S07 | Baja | Mecánico |
 
 ### Resultados individuales
+
+Tiempos sintéticos en segundos; (*) indica ayuda hipotética.
 | Sesión | U01 | U02 | U03 | U04 | U05 | Tareas sin ayuda |
 |---|---:|---:|---:|---:|---:|---:|
 | S01 | 12 | 24 | 38 | 19 | 15 | 5/5 |
@@ -80,6 +82,8 @@ Repetir la tabla por participante anónimo y comprobar sus resultados.
 | S06 | 19 | 34 | 58 | 29 | 18 | 5/5 |
 | S07 | 55 | 94 | 126* | 79 | 51 | 4/5 |
 | **Media** | **30** | **53,6** | **78,6** | **48,4** | **28,3** | **4,4/5** |
+
+Resumen sintético: 35 tareas, 31 sin ayuda (88,6 %), 4 con ayuda, 0 no completadas; 33 dentro del objetivo (94,3 %). Duración media simulada: 238,9 s por sesión.
 
 ### Interpretación
 
@@ -114,9 +118,9 @@ Estos escenarios permiten identificar aspectos que convendría observar en una f
 
 Pruebas funcionales: 22/22.
 Regresión automatizada: Superada.
-Usabilidad: Satisfactoria.
+Usabilidad: simulación exploratoria documentada; validación empírica no acreditada en este archivo.
 Privacidad: Verificada.
 Incidencias críticas y altas: Ninguna abierta.
 Evidencias: Conservadas.
 
-Decisión: MVP APTO.
+Decisión registrada por el desarrollador: MVP APTO en el alcance funcional. Esta decisión no certifica la usabilidad empírica.
